@@ -212,6 +212,22 @@
             android:excludeFromRecents="true"
             tools:ignore="DiscouragedApi" />
 
+        <activity
+            android:name=".ui.activities.ReceiveFileActivity"
+            android:taskAffinity=".ui.activities.ReceiveFileActivity"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|keyboardHidden|screenSize|smallestScreenSize|screenLayout|uiMode|density"
+            android:screenOrientation="nosensor"
+            android:theme="@style/Theme.App"
+            android:exported="false"
+            tools:ignore="DiscouragedApi"/>
+
+        <service
+            android:name=".receive.DecoderService"
+            android:process=":qr_decoder"
+            android:isolatedProcess="true"
+            android:exported="false"/>
+
     </application>
 
 </manifest>

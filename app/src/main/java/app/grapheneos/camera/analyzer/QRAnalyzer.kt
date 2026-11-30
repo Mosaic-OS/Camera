@@ -3,6 +3,7 @@ package app.grapheneos.camera.analyzer
 import android.util.Log
 import androidx.camera.core.ImageAnalysis.Analyzer
 import androidx.camera.core.ImageProxy
+import app.grapheneos.camera.receive.FrameCodec
 import app.grapheneos.camera.ui.activities.MainActivity
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.BinaryBitmap
@@ -13,6 +14,7 @@ import com.google.zxing.ReaderException
 import com.google.zxing.Result
 import com.google.zxing.ResultMetadataType
 import com.google.zxing.common.HybridBinarizer
+import com.google.zxing.multi.qrcode.QRCodeMultiReader
 import java.nio.charset.StandardCharsets
 import java.util.EnumMap
 import kotlin.math.roundToInt
@@ -20,6 +22,7 @@ import kotlin.math.roundToInt
 class QRAnalyzer(private val mActivity: MainActivity) : Analyzer {
     companion object {
         private const val TAG = "QRCodeImageAnalyzer"
+        private const val TRANSFER_SEARCH_INTERVAL = 5
 
         // an ECI overrides the charset, and only QR and Data Matrix report whether one was used
         private val NO_ECI_QR = setOf("]Q1", "]Q3", "]Q5")
@@ -27,6 +30,8 @@ class QRAnalyzer(private val mActivity: MainActivity) : Analyzer {
     }
 
     private var frameCounter = 0
+    private var missedFrames = 0
+    private var searchTransfers = true
     private var lastFpsTimestamp = System.nanoTime()
 
     private val reader = MultiFormatReader()
@@ -53,6 +58,9 @@ class QRAnalyzer(private val mActivity: MainActivity) : Analyzer {
             } else {
                 camConfig.allowedFormats
             }
+
+        searchTransfers =
+            camConfig.scanAllCodes || BarcodeFormat.QR_CODE in camConfig.allowedFormats
 
         reader.setHints(supportedHints)
         rawReader.setHints(EnumMap(supportedHints).apply {
@@ -104,8 +112,12 @@ class QRAnalyzer(private val mActivity: MainActivity) : Analyzer {
         reader.reset()
         try {
             val result = reader.decodeWithState(binaryBitmap)
-            result.text?.let {
-                mActivity.onScanResultSuccess(it) { payloadBytes(result, binaryBitmap) }
+            if (isTransfer(result)) {
+                mActivity.onFileTransferFound()
+            } else {
+                result.text?.let {
+                    mActivity.onScanResultSuccess(it) { payloadBytes(result, binaryBitmap) }
+                }
             }
         } catch (_: ReaderException) {
             val invertedSource = source.invert()
@@ -113,10 +125,19 @@ class QRAnalyzer(private val mActivity: MainActivity) : Analyzer {
             reader.reset()
             try {
                 val result = reader.decodeWithState(invertedBinaryBitmap)
-                result.text?.let {
-                    mActivity.onScanResultSuccess(it) { payloadBytes(result, invertedBinaryBitmap) }
+                if (isTransfer(result)) {
+                    mActivity.onFileTransferFound()
+                } else {
+                    result.text?.let {
+                        mActivity.onScanResultSuccess(it) {
+                            payloadBytes(result, invertedBinaryBitmap)
+                        }
+                    }
                 }
             } catch (_: ReaderException) {
+                if (++missedFrames % TRANSFER_SEARCH_INTERVAL == 0) {
+                    findTransfer(plane.rowStride, image.width, image.height)
+                }
             }
         }
 
@@ -132,6 +153,28 @@ class QRAnalyzer(private val mActivity: MainActivity) : Analyzer {
         }
 
         image.close()
+    }
+
+    // A broadcast usually shows two codes at once, which the single-code reader cannot find.
+    private fun findTransfer(rowStride: Int, width: Int, height: Int) {
+        if (!searchTransfers) return
+        val source = PlanarYUVLuminanceSource(
+            imageData, rowStride, height, 0, 0, width, height, false
+        )
+        try {
+            val results = QRCodeMultiReader().decodeMultiple(
+                BinaryBitmap(HybridBinarizer(source)), mapOf(DecodeHintType.TRY_HARDER to true)
+            )
+            if (results.any(::isTransfer)) mActivity.onFileTransferFound()
+        } catch (_: ReaderException) {
+        }
+    }
+
+    private fun isTransfer(result: Result): Boolean {
+        if (result.barcodeFormat != BarcodeFormat.QR_CODE) return false
+        val segments = result.resultMetadata?.get(ResultMetadataType.BYTE_SEGMENTS) as? List<*>
+        val bytes = segments?.singleOrNull() as? ByteArray ?: return false
+        return FrameCodec.parse(bytes) != null
     }
 
     private fun payloadBytes(result: Result, bitmap: BinaryBitmap): ByteArray {

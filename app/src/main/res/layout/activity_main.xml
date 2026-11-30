@@ -328,58 +328,85 @@
             </FrameLayout>
 
             <FrameLayout
-                android:id="@+id/third_option"
                 android:layout_weight="1"
                 android:layout_width="match_parent"
                 android:layout_height="96dp"
-                android:clickable="true"
-                android:focusable="true"
-                android:layout_gravity="center"
-                android:importantForAccessibility="no">
+                android:layout_gravity="center">
 
-                <ImageView
-                    android:id="@+id/white_option_circle"
-                    android:layout_width="64dp"
-                    android:layout_height="64dp"
-                    android:src="@drawable/white_option_circle"
-                    android:layout_gravity="center"
-                    android:importantForAccessibility="no"/>
-
-                <com.google.android.material.imageview.ShapeableImageView
-                    android:id="@+id/image_preview"
-                    android:layout_width="64dp"
-                    android:layout_height="64dp"
-                    android:src="@drawable/circle"
-                    android:layout_gravity="center"
-                    android:scaleType="centerCrop"
-                    app:shapeAppearance="@style/ShapeAppearance.Image.PILL"
-                    android:importantForAccessibility="no"/>
-
-                <ImageView
-                    android:id="@+id/third_circle"
-                    android:layout_width="64dp"
-                    android:layout_height="64dp"
-                    android:src="@drawable/option_circle"
-                    android:layout_gravity="center"
-                    android:contentDescription="@string/open_gallery"/>
-
-                <ProgressBar
-                    android:indeterminateDrawable="@drawable/progress_bar_style"
-                    android:id="@+id/preview_loading"
-                    android:layout_width="96dp"
+                <FrameLayout
+                    android:id="@+id/third_option"
+                    android:layout_width="match_parent"
                     android:layout_height="96dp"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:layout_gravity="center"
-                    android:visibility="gone"
-                    android:indeterminate="true"/>
+                    android:importantForAccessibility="no">
 
-                <ImageView
-                    android:id="@+id/play_preview"
-                    android:visibility="invisible"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:src="@drawable/play"
+                    <ImageView
+                        android:id="@+id/white_option_circle"
+                        android:layout_width="64dp"
+                        android:layout_height="64dp"
+                        android:src="@drawable/white_option_circle"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"/>
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/image_preview"
+                        android:layout_width="64dp"
+                        android:layout_height="64dp"
+                        android:src="@drawable/circle"
+                        android:layout_gravity="center"
+                        android:scaleType="centerCrop"
+                        app:shapeAppearance="@style/ShapeAppearance.Image.PILL"
+                        android:importantForAccessibility="no"/>
+
+                    <ImageView
+                        android:id="@+id/third_circle"
+                        android:layout_width="64dp"
+                        android:layout_height="64dp"
+                        android:src="@drawable/option_circle"
+                        android:layout_gravity="center"
+                        android:contentDescription="@string/open_gallery"/>
+
+                    <ProgressBar
+                        android:indeterminateDrawable="@drawable/progress_bar_style"
+                        android:id="@+id/preview_loading"
+                        android:layout_width="96dp"
+                        android:layout_height="96dp"
+                        android:layout_gravity="center"
+                        android:visibility="gone"
+                        android:indeterminate="true"/>
+
+                    <ImageView
+                        android:id="@+id/play_preview"
+                        android:visibility="invisible"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:src="@drawable/play"
+                        android:layout_gravity="center"
+                        android:contentDescription="@string/play_preview"/>
+
+                </FrameLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/receive_file"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
                     android:layout_gravity="center"
-                    android:contentDescription="@string/play_preview"/>
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="20dp"
+                    android:visibility="gone"
+                    android:contentDescription="@string/receive_file"
+                    app:cornerRadius="32dp"
+                    app:strokeWidth="2dp"
+                    app:strokeColor="@android:color/white"
+                    app:icon="@drawable/receive_file"
+                    app:iconSize="24dp"
+                    app:iconPadding="0dp"
+                    app:iconGravity="textStart"
+                    app:iconTint="@android:color/white"/>
 
             </FrameLayout>
 

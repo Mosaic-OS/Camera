@@ -2217,6 +2217,7 @@ class CamConfig(private val mActivity: MainActivity) {
         if (isQRMode) {
             mActivity.qrOverlay.visibility = View.VISIBLE
             mActivity.thirdOption.visibility = View.INVISIBLE
+            mActivity.receiveFile.visibility = View.VISIBLE
 
             if (scanAllCodes) {
                 mActivity.setFlipCameraIcon(
@@ -2240,6 +2241,7 @@ class CamConfig(private val mActivity: MainActivity) {
         } else {
             mActivity.qrOverlay.visibility = View.INVISIBLE
             mActivity.thirdOption.visibility = View.VISIBLE
+            mActivity.receiveFile.visibility = View.GONE
             mActivity.setFlipCameraIcon(R.drawable.flip_camera, R.string.flip_camera)
             mActivity.cancelButtonView.visibility = View.VISIBLE
 

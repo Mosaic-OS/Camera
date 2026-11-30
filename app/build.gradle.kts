@@ -48,7 +48,7 @@ android {
         applicationId = "app.mosaicos.camera"
         minSdk = 29
         targetSdk = 37
-        versionCode = 9
+        versionCode = 10
         versionName = versionCode.toString()
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -80,6 +80,15 @@ android {
         }
     }
 
+    packaging {
+        jniLibs {
+            excludes += setOf(
+                "lib/x86/libzxingcpp_android.so",
+                "lib/armeabi-v7a/libzxingcpp_android.so"
+            )
+        }
+    }
+
     buildFeatures {
         viewBinding = true
         buildConfig = true
@@ -100,6 +109,7 @@ dependencies {
     implementation(libs.bundles.camerax)
 
     implementation(libs.zxing.core)
+    implementation(libs.zxing.cpp)
 
     androidTestImplementation(libs.androidx.test.core.ktx)
     androidTestImplementation(libs.androidx.test.ext.junit.ktx)

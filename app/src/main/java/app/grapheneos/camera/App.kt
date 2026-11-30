@@ -8,6 +8,7 @@ import android.location.LocationListener
 import android.location.LocationManager
 import android.os.Build
 import android.os.CountDownTimer
+import android.os.Process
 import android.os.SystemClock
 import android.view.WindowManager
 import androidx.annotation.RequiresPermission
@@ -85,6 +86,7 @@ class App : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        if (Process.isIsolated()) return
         registerActivityLifecycleCallbacks(activityLifeCycleHelper)
         DynamicColors.applyToActivitiesIfAvailable(this)
 

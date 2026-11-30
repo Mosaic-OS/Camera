@@ -3,6 +3,7 @@ package app.grapheneos.camera.ui.activities
 import android.Manifest
 import android.animation.Animator
 import android.annotation.SuppressLint
+import android.app.KeyguardManager
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -182,6 +183,7 @@ open class MainActivity : AppCompatActivity(),
     private lateinit var scaleGestureDetector: ScaleGestureDetector
     lateinit var timerView: TextView
     lateinit var thirdOption: View
+    lateinit var receiveFile: View
     lateinit var imagePreview: ShapeableImageView
     lateinit var previewLoader: ProgressBar
     private var isZooming = false
@@ -783,6 +785,11 @@ open class MainActivity : AppCompatActivity(),
         imageCapturer = ImageCapturer(this)
         videoCapturer = VideoCapturer(this)
         thirdOption = binding.thirdOption
+        receiveFile = binding.receiveFile
+        receiveFile.setOnClickListener {
+            resetAutoSleep()
+            startActivity(Intent(this, ReceiveFileActivity::class.java))
+        }
         previewLoader = binding.previewLoading
         imagePreview = binding.imagePreview
         previewView = binding.preview
@@ -1289,6 +1296,34 @@ open class MainActivity : AppCompatActivity(),
 
     private var isQRDialogShowing = false
 
+    fun onFileTransferFound() {
+        if (isQRDialogShowing) return
+        isQRDialogShowing = true
+        runOnUiThread {
+            if (isFinishing || isDestroyed || !camConfig.isQRMode) {
+                isQRDialogShowing = false
+                return@runOnUiThread
+            }
+            var accepted = false
+            val builder = MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.receive_prompt_title)
+                .setMessage(R.string.receive_prompt_message)
+                .setPositiveButton(R.string.receive_prompt_accept) { _, _ ->
+                    accepted = true
+                    resetAutoSleep()
+                    startActivity(Intent(this, ReceiveFileActivity::class.java))
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .setOnDismissListener {
+                    isQRDialogShowing = false
+                    val locked = getSystemService(KeyguardManager::class.java).isKeyguardLocked
+                    if (!accepted || locked) camConfig.startCamera(true)
+                }
+            camConfig.cameraProvider?.unbindAll()
+            builder.showIgnoringShortEdgeMode()
+        }
+    }
+
     fun onScanResultSuccess(rawText: String, rawBytes: () -> ByteArray) {
 
         if (isQRDialogShowing) return
@@ -1502,6 +1537,7 @@ open class MainActivity : AppCompatActivity(),
         rotateView(flipCameraCircle, iconRotation)
         rotateView(cancelButtonView, iconRotation)
         rotateView(thirdOption, iconRotation)
+        rotateView(receiveFile, iconRotation)
 
         rotateView(exposurePlusIcon, iconRotation)
         rotateView(exposureNegIcon, iconRotation)

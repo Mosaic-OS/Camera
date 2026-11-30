@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="receive_file">Fájl fogadása</string>
+    <string name="receive_prompt_title">Fogadja a fájlt?</string>
+    <string name="receive_prompt_message">Ez a kód egy másik telefonról küldött fájl része. A fogadott fájl a Letöltések mappába kerül.</string>
+    <string name="receive_prompt_accept">Fogadás</string>
+
+    <string name="receive_standard">Normál: %1$d</string>
+    <string name="receive_detail">Részletes: %1$d</string>
+    <string name="receive_restart">Újrakezdés</string>
+    <string name="receive_show_details">Több részlet</string>
+    <string name="receive_hide_details">Kevesebb részlet</string>
+    <string name="receive_focus_hint">Koppintson a kódokra az előnézetben a fókusz beállításához és rögzítéséhez. Támassza meg mindkét telefont, hogy semmi se mozduljon. Váltson Részletes módra, ha a kódok aprónak látszanak.</string>
+    <string name="receive_focus_locked">Fókusz rögzítve. Az újrafókuszáláshoz koppintson ismét az előnézetre.</string>
+
+    <string name="receive_point_camera">Irányítsa a kamerát a küldő telefonra.</string>
+    <string name="receive_point_camera_hint">A kódok töltsék ki a képet, és tartsa mozdulatlanul a telefont. Nem baj, ha néhány kód kimarad, az adatfolyam pótolja.</string>
+    <string name="receive_waiting">A küldő telefon készen áll. Indítsa el rajta a sugárzást.</string>
+    <string name="receive_receiving">Fogadás…</string>
+    <string name="receive_symbols">Begyűjtött szimbólumok</string>
+    <string name="receive_solving">összeállítás…</string>
+    <string name="receive_file_size">Fájlméret</string>
+    <string name="receive_file_size_packed">%1$s (tömörítve)</string>
+    <string name="receive_incoming">Bejövő sebesség</string>
+    <string name="receive_repeated">Ismétlődő kódok</string>
+    <string name="receive_camera">Kamera</string>
+    <string name="receive_camera_starting">indítás…</string>
+    <string name="receive_camera_value">%1$d × %2$d, %3$.0f kép/s</string>
+    <string name="receive_decoding">Dekódolás</string>
+    <plurals name="receive_decoding_value">
+        <item quantity="one">%1$.0f / s · %2$.0f ms · %3$d szál</item>
+        <item quantity="other">%1$.0f / s · %2$.0f ms · %3$d szál</item>
+    </plurals>
+    <string name="receive_codes_per_frame">Kód képkockánként</string>
+    <string name="receive_skipped">Kihagyva (foglalt)</string>
+    <string name="receive_rate">%1$s/s</string>
+
+    <string name="receive_done_title">A fájl megérkezett</string>
+    <string name="receive_saving">Mentés…</string>
+    <string name="receive_saved_path">Letöltések/%1$s</string>
+    <string name="receive_verified">Ellenőrzőösszeg rendben. %1$s, %2$.1f mp alatt (%3$s).</string>
+    <string name="receive_open">Megnyitás</string>
+    <string name="receive_share">Megosztás</string>
+    <string name="receive_another">Újabb fogadása</string>
+    <string name="receive_done">Kész</string>
+    <string name="receive_default_file_name">fogadott.bin</string>
+
+    <string name="receive_try_again">Próbálja újra</string>
+    <string name="receive_error_decoder">A QR-dekódolót nem sikerült elindítani ezen az eszközön.</string>
+    <string name="receive_error_camera">Nem sikerült megnyitni a kamerát.</string>
+    <string name="receive_error_header">Hibás fejléc érkezett. Tartsa a kamerát a kódokon.</string>
+    <string name="receive_error_checksum">Az összerakott fájl ellenőrzőösszege nem egyezik. Igazítsa meg a telefonokat, és próbálja újra.</string>
+    <string name="receive_error_assemble">Nem sikerült összeállítani a fájlt. Próbálja újra.</string>
+    <string name="receive_error_decompress">Nem sikerült kicsomagolni a fogadott adatokat.</string>
+    <string name="receive_error_save">Nem sikerült a fájlt a Letöltések mappába menteni.</string>
+    <string name="receive_error_open">Egyetlen alkalmazás sem tudja megnyitni ezt a fájlt.</string>
+</resources>

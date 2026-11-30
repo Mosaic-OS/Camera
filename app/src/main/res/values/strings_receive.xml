@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="receive_file">Receive a file</string>
+    <string name="receive_prompt_title">Receive a file?</string>
+    <string name="receive_prompt_message">This code is part of a file being sent by another phone. The received file is saved to Downloads.</string>
+    <string name="receive_prompt_accept">Receive</string>
+
+    <string name="receive_standard">Standard: %1$d</string>
+    <string name="receive_detail">Detail: %1$d</string>
+    <string name="receive_restart">Restart</string>
+    <string name="receive_show_details">Show details</string>
+    <string name="receive_hide_details">Hide details</string>
+    <string name="receive_focus_hint">Tap the codes in the preview to focus and lock. Prop both phones up so nothing moves. Switch to Detail if the codes look tiny.</string>
+    <string name="receive_focus_locked">Focus locked. Tap the preview again to refocus.</string>
+
+    <string name="receive_point_camera">Point the camera at the sending phone.</string>
+    <string name="receive_point_camera_hint">Fill the frame with the codes and hold steady. Dropped codes are fine, the stream repairs itself.</string>
+    <string name="receive_waiting">The sending phone is ready. Start broadcasting on it.</string>
+    <string name="receive_receiving">Receiving…</string>
+    <string name="receive_symbols">Symbols collected</string>
+    <string name="receive_symbols_value" translatable="false">%1$d / %2$d</string>
+    <string name="receive_solving">assembling…</string>
+    <string name="receive_file_size">File size</string>
+    <string name="receive_file_size_packed">%1$s (packed)</string>
+    <string name="receive_incoming">Incoming</string>
+    <string name="receive_repeated">Repeated codes</string>
+    <string name="receive_camera">Camera</string>
+    <string name="receive_camera_starting">starting…</string>
+    <string name="receive_camera_value">%1$d × %2$d @ %3$.0f fps</string>
+    <string name="receive_decoding">Decoding</string>
+    <plurals name="receive_decoding_value">
+        <item quantity="one">%1$.0f / s · %2$.0f ms · %3$d thread</item>
+        <item quantity="other">%1$.0f / s · %2$.0f ms · %3$d threads</item>
+    </plurals>
+    <string name="receive_codes_per_frame">Codes per frame</string>
+    <string name="receive_codes_per_frame_value" translatable="false">%1$.1f</string>
+    <string name="receive_skipped">Skipped (busy)</string>
+    <string name="receive_skipped_value" translatable="false">%1$.0f%%</string>
+    <string name="receive_unknown_value" translatable="false">-</string>
+    <string name="receive_rate">%1$s/s</string>
+
+    <string name="receive_done_title">File received</string>
+    <string name="receive_saving">Saving…</string>
+    <string name="receive_saved_path">Downloads/%1$s</string>
+    <string name="receive_verified">Checksum verified. %1$s in %2$.1f s (%3$s).</string>
+    <string name="receive_open">Open</string>
+    <string name="receive_share">Share</string>
+    <string name="receive_another">Receive another</string>
+    <string name="receive_done">Done</string>
+    <string name="receive_default_file_name">received.bin</string>
+
+    <string name="receive_try_again">Try again</string>
+    <string name="receive_error_decoder">The QR decoder could not be started on this device.</string>
+    <string name="receive_error_camera">Could not open the camera.</string>
+    <string name="receive_error_header">Received a malformed header. Keep the camera on the codes.</string>
+    <string name="receive_error_checksum">Checksum mismatch after reassembly. Reposition the phones and try again.</string>
+    <string name="receive_error_assemble">Could not assemble the file. Try again.</string>
+    <string name="receive_error_decompress">Could not decompress the received data.</string>
+    <string name="receive_error_save">Could not save the file to Downloads.</string>
+    <string name="receive_error_open">No app can open this file.</string>
+</resources>
